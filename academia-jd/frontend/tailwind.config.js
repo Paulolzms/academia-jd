@@ -9,9 +9,14 @@ module.exports = {
     extend: {
       colors: {
         primary: "#FFD700",     // Amarelo
-        secondary: "#DC2626",   // Vermelho
+        secondary: "#ff0000",   // Vermelho
         dark: "#111111",        // Preto
-      }
+      },
+      
+      fontFamily: {
+        heading: ['Anton', 'sans-serif'],
+        sans: ['Montserrat', 'sans-serif'],
+      },
     },
   },
   plugins: [],

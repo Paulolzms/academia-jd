@@ -20,9 +20,10 @@ export default function Header() {
   return (
     <header className="bg-black dark:bg-black text-white dark:text-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto flex justify-between items-center px-4 py-4">
-        <h1 className="text-2xl font-extrabold text-primary">
+        <img src="../public/logo-JD.png" className="h-12 w-auto"></img>
+        {/* <h1 className="text-2xl font-extrabold text-primary">
           Academia <span className="text-secondary">JD</span>
-        </h1>
+        </h1> */}
 
         {/* Ícones e botões */}
         <nav className="hidden md:flex gap-6 items-center text-lg font-medium">

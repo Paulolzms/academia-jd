@@ -41,7 +41,7 @@ export default function GoogleReviewsSection() {
   });
 
   return (
-    <section className="bg-black text-white py-16 px-4 md:px-8">
+    <section className="bg-black text-white py-28 px-4 md:px-8">
       <div className="max-w-5xl mx-auto text-center">
         {/* Título e avaliação */}
         <motion.div
@@ -63,14 +63,14 @@ export default function GoogleReviewsSection() {
             </div>
 
             {/* Nota */}
-            <h2 className="text-5xl font-extrabold text-yellow-400">4.9</h2>
+            <h2 className="text-6xl font-extrabold text-yellow-400">4.9</h2>
 
             {/* Estrelas */}
             <div className="flex gap-1 text-yellow-400">
               {Array(5)
                 .fill(0)
                 .map((_, i) => (
-                  <Star key={i} fill="currentColor" stroke="none" size={20} />
+                  <Star key={i} fill="currentColor" stroke="none" size={28} />
                 ))}
             </div>
 
@@ -99,7 +99,7 @@ export default function GoogleReviewsSection() {
         >
           {reviews.map((review, index) => (
             <div
-              className="keen-slider__slide bg-zinc-900 border border-zinc-700 rounded-xl p-5 shadow-md text-left"
+              className="keen-slider__slide bg-zinc-900 border border-zinc-700 rounded-xl p-7 shadow-md text-left"
               key={index}
             >
               <p className="text-sm text-gray-100 mb-3">"{review.text}"</p>

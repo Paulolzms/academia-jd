@@ -3,22 +3,22 @@ import { motion } from "framer-motion";
 
 const services = [
   {
-    title: "Musculação",
+    title: "MUSCULAÇÃO",
     icon: <Dumbbell size={48} />,
     desc: "Equipamentos modernos para ganho de força e hipertrofia.",
   },
   {
-    title: "Cardio",
+    title: "CARDIO",
     icon: <HeartPulse size={48} />,
     desc: "Esteiras, bikes e elípticos para melhorar seu condicionamento.",
   },
   {
-    title: "HIIT / Funcional",
+    title: "HIIT / FUNCIONAL",
     icon: <Flame size={48} />,
     desc: "Treinos intensos para emagrecimento e performance.",
   },
   {
-    title: "Personal Trainer",
+    title: "PERSONAL TRAINER",
     icon: <Users2 size={48} />,
     desc: "Acompanhamento individualizado para acelerar seus resultados.",
   },
@@ -35,14 +35,14 @@ export default function ServicesSection() {
 
         <div>
           
-          <h2 className="text-5xl lg:text-6x1 font-bold mb-5 text-black dark:text-white">
-            Muito mais <span className="text-yellow-500">que uma 
+          <h2 className="font-heading tracking-wide leading-tight text-5xl lg:text-6x1 font-bold mb-5 text-black dark:text-white">
+            MUITO MAIS <span className="text-yellow-500">QUE UMA 
             <br />  
-            Academia!</span>
+            ACADEMIA!</span>
           </h2>
 
-          <p className="text-1xl text-black dark:text-white mb-10">
-            Estrutura e profissionais
+          <p className="font-sans text-1xl text-black dark:text-white mb-10">
+            Ambiente e profissionais
             preparados para ajudar você a alcançar <br /> seus objetivos.
           </p>
 
@@ -55,8 +55,8 @@ export default function ServicesSection() {
                 whileHover={{ y: -5 }}
               >
                 <div className="flex justify-center text-secondary mb-4">{service.icon}</div>
-                <h3 className="text-xl text-zinc-800 font-semibold mb-3">{service.title}</h3>
-                <p className="text-zinc-600">{service.desc}</p>
+                <h3 className="font-heading tracking-wide text-xl text-zinc-800 font-semibold mb-3">{service.title}</h3>
+                <p className="font-sans text-zinc-600">{service.desc}</p>
               </motion.div>
             ))}
           </div>
