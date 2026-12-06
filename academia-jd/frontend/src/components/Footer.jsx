@@ -14,9 +14,9 @@ export default function Footer() {
         {/* Horários */}
         <div>
           <h3 className="font-bold mb-2">HORÁRIOS:</h3>
-          <p>Seg a Sex <span className="font-bold text-yellow-400">06–22h</span></p>
-          <p>Sábado <span className="font-bold text-red-500">08–12h</span></p>
-          <p>Domingo <span className="font-bold text-yellow-400">Fechado</span></p>
+          <p>Seg à Sex - <span className="font-bold text-yellow-400">06 às 22h</span></p>
+          <p>Sábado - <span className="font-bold text-red-500">08 às 12h</span></p>
+          <p>Domingo - <span className="font-bold text-yellow-400">Fechado</span></p>
           <p className="text-xs mt-2 italic">* Horários especiais em feriados e eventos</p>
         </div>
 

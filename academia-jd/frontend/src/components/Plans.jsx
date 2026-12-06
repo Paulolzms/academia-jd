@@ -1,141 +1,311 @@
-import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { Check } from "lucide-react";
+import DailyPassReveal from "@/components/DailyPassReveal";
 
 export default function Plans() {
-  const [page, setPage] = useState(0);
 
   const plans = [
     {
-      name: "Mensal", 
-      desc: "Plano básico sem fidelidade", 
-      price: "R$99", 
-      period: "/mês", 
-      color: "white", 
-      popular: false, 
+      name: "2 DIAS NA SEMANA",
+      price: "R$90",
+      period: "/mês",
+      desc: "Ideal para quem busca manter uma rotina de treinos com flexibilidade.",
+      popular: false,
       benefits: [
-        "Sem contrato", 
-        "Acesso livre", 
-        "Horário livre"
+        "Treine 2x por semana",
+        "Acesso aos equipamentos",
+        "Horário livre dentro do funcionamento",
+      ],
+    },
+
+    {
+      name: "SEGUNDA A SÁBADO",
+      price: "R$105",
+      period: "/mês",
+      desc: "Plano completo para quem quer treinar todos os dias e evoluir mais rápido.",
+      popular: true,
+      benefits: [
+        "Treinos de segunda a sábado",
+        "Acesso ilimitado",
+        "Maior frequência de treino",
+        "Melhor custo-benefício",
+      ],
+    },
+
+    {
+      name: "3 DIAS NA SEMANA",
+      price: "R$100",
+      period: "",
+      desc: "Equilíbrio perfeito entre frequência e resultados.",
+      popular: false,
+      benefits: [
+        "Treine 3x por semana",
+        "Acesso aos equipamentos",
+        "Horário livre",
+        "Evolução constante",
       ]
     },
-    { 
-      name: "Trimestral", 
-      desc: "Melhor custo-bebefício", 
-      price: "R$109",
-      period: "/mês", 
-      color: "white", 
-      popular: true, 
-      benefits: [
-        "3 meses de fidelidade", 
-        "Avaliação física", 
-        "Treino personalizado", 
-        "10% de desconto"
-      ] 
-    },
-    { 
-      name: "Anual", 
-      desc: "Máxima economia", 
-      price: "R$1045", 
-      benefits: [
-        "12 meses de fidelidade", 
-        "Personal incluso", "Maior desconto", 
-        "Brinde exclusivo"
-      ] 
-    },
   ];
-
-  const visiblePlans = plans.slice(page, page + 2);
-
   return (
-    <section id="planos" className="p-8 bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-white">
 
-      <h2 className="font-heading tracking-wide leading-tight text-5xl font-bold text-center">
-        ESCOLHA O PLANO IDEAL PARA
-        <span className="text-yellow-400"> ALCANÇAR SEUS OBJTIVOS</span>
-      </h2>
+    <section
+      id="planos"
+      className="
+        bg-gray-100
+        dark:bg-neutral-950
+        py-32
+        px-6
+        text-gray-900
+        dark:text-white
+        transition-colors
+        duration-300
+      "
+    >
 
-      <p className="text-center text-gray-500 mt-5 text-lg mb-7">
-        Planos acessíveis, estrutura completa e acompanhamento para você evoluir todos os dias.
-      </p>
+      <div className="max-w-7xl mx-auto">
 
-      <div className="relative w-fit mx-auto mt-14">
-        {page > 0 && (
 
-          <button
-            onClick={() => setPage(page - 1)}
+        {/* Título */}
+
+        <div className="text-center mb-16">
+
+          <h2
             className="
-              absolute 
-              left-0 
-              top-1/2 
-              -translate-y-1/2 
-              -translate-x-12
-              w-12 
-              h-12 
-              rounded-full 
-              bg-yellow-400 
-              hover:bg-yellow-500 
-              flex 
-              items-center 
-              justify-center 
-              shadow-lg 
-              transition-all 
-              duration-300 
-              z-10
+              font-heading
+              tracking-wide
+              text-5xl
+              font-bold
+              mb-5
+              leading-tight
+              text-black
+              dark:text-white
             "
           >
-            <ChevronLeft />
-          </button>
-        )} 
-        <div className="grid md:grid-cols-2 gap-8 justify-items-center">
-          {visiblePlans.map((plan, i) => (
+            ESCOLHA O PLANO IDEAL PARA
+            <span className="text-yellow-400">
+              {" "}ALCANÇAR SEUS OBJETIVOS
+            </span>
 
-            <div key={i} className="bg-white dark:bg-gray-700 p-6 rounded-3xl shadow p-8 w-full max-w-md w-[300px] flex flex-col">
+          </h2>
 
-              <h4 className="text-xl font-bold">{plan.name}</h4>
-              <p className="text-gray-500">{plan.desc}</p>
-              <p className="text-3xl font-bold my-4">{plan.price}</p>
-              <ul className="space-y-3 mt-8 flex-grow mb-4">
-                {plan.benefits.map((b, j) => (
-                  <li key={j}>✅ {b}</li>
-                ))}
+          <p
+            className="
+              text-gray-500
+              dark:text-white/60
+              text-lg
+            "
+          >
+            Planos acessíveis, estrutura completa e acompanhamento
+            para você evoluir todos os dias.
+          </p>
+
+        </div>
+
+        {/* Cards */}
+        <div
+          className="
+            grid
+            grid-cols-1
+            md:grid-cols-3
+            gap-8
+          "
+        >
+          {plans.map((plan,index)=>(
+            <motion.div
+              key={plan.name}
+              initial={{
+                opacity:0,
+                y:30,
+              }}
+
+              whileInView={{
+                opacity:1,
+                y:0,
+              }}
+
+              viewport={{
+                once:true,
+              }}
+
+              transition={{
+                duration:0.5,
+                delay:index*0.1,
+              }}
+
+              className={`
+                relative
+                flex
+                flex-col
+                rounded-3xl
+                p-8
+                border
+                transition-all
+                duration-300
+                ${
+                  plan.popular
+                  ?
+                  `
+                  bg-white
+                  dark:bg-neutral-900
+                  border-secondary
+                  shadow-[0_0_40px_rgba(231, 190, 27, 0.2)]
+                  `
+                  :
+                  `
+                  bg-white
+                  dark:bg-neutral-900
+                  border-gray-200
+                  dark:border-white/10
+                  `
+                }
+
+              `}
+
+            >
+
+
+              {
+                plan.popular && (
+
+                  <div
+                    className="
+                      absolute
+                      -top-4
+                      left-1/2
+                      -translate-x-1/2
+                      bg-primary
+                      text-black
+                      px-5
+                      py-1
+                      rounded-full
+                      text-sm
+                      font-bold
+                    "
+                  >
+                    MAIS POPULAR
+                  </div>
+
+                )
+              }
+
+              <h3
+                className="
+                  text-xl
+                  font-bold
+                  mb-3
+                  text-black
+                  dark:text-white
+                "
+              >
+                {plan.name}
+              </h3>
+
+              <div
+                className="
+                  flex
+                  items-end
+                  gap-1
+                  mb-4
+                "
+              >
+
+                <span
+                  className="
+                    text-4xl
+                    font-bold
+                    text-black
+                    dark:text-white
+                  "
+                >
+                  {plan.price}
+                </span>
+
+                <span
+                  className="
+                    text-gray-500
+                    dark:text-white/60
+                  "
+                >
+                  {plan.period}
+                </span>
+
+
+              </div>
+
+              <p
+                className="
+                  text-gray-500
+                  dark:text-white/60
+                  mb-8
+                "
+              >
+                {plan.desc}
+              </p>
+
+              <ul
+                className="
+                  space-y-4
+                  mb-8
+                  flex-grow
+                "
+              >
+
+                {
+                  plan.benefits.map((benefit)=>(
+
+                    <li
+                      key={benefit}
+                      className="
+                        flex
+                        items-center
+                        gap-3
+                      "
+                    >
+
+                      <Check
+                        size={18}
+                        className="
+                          text-yellow-400
+                        "
+                      />
+
+
+                      <span
+                        className="
+                          text-gray-700
+                          dark:text-white/80
+                        "
+                      >
+                        {benefit}
+                      </span>
+                    </li>
+                  ))
+                }
               </ul>
-              
-              <button className="bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 mt-auto w-full rounded-full transition duration-300">
+              <button
+                className="
+                  w-full
+                  bg-yellow-400
+                  hover:bg-yellow-300
+                  text-black
+                  font-bold
+                  py-3
+                  rounded-full
+                  transition
+                "
+              >
                 Assinar
               </button>
-
-            </div>
-
+            </motion.div>
           ))}
         </div>
-        {page < plans.length - 2 && (
-          <button
-            onClick={() => setPage(page + 1)}
-            className="
-              absolute
-              right-0
-              top-1/2
-              -translate-y-1/2
-              translate-x-12
-              w-12
-              h-12
-              rounded-full
-              bg-yellow-400
-              hover:bg-yellow-500
-              shadow-xl
-              flex
-              items-center
-              justify-center
-              transition-all
-              duration-300
-              z-10
-            "
-          >
-            <ChevronRight />
-          </button>
-        )}
+
+        <DailyPassReveal />
+
       </div>
 
+
     </section>
+
   );
 }

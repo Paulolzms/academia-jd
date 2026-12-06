@@ -1,78 +1,79 @@
 import { Dumbbell, HeartPulse, Flame, Users2 } from "lucide-react";
-import { motion } from "framer-motion";
+import StackingCards, { StackingCardItem } from "@/effects/Cards/StackingCards";
 
 const services = [
   {
+    bgClass: "bg-gradient-to-br from-neutral-900 to-black border border-yellow-500/30",
+    icon: <Dumbbell size={32} className="text-yellow-500" />,
     title: "MUSCULAÇÃO",
-    icon: <Dumbbell size={48} />,
-    desc: "Equipamentos modernos para ganho de força e hipertrofia.",
+    description: "Equipamentos modernos para ganho de força e hipertrofia.",
+    image: "/pesos.jpeg",
   },
   {
+    bgClass: "bg-gradient-to-br from-neutral-900 to-black border border-red-500/30",
+    icon: <HeartPulse size={32} className="text-red-500" />,
     title: "CARDIO",
-    icon: <HeartPulse size={48} />,
-    desc: "Esteiras, bikes e elípticos para melhorar seu condicionamento.",
+    description: "Esteiras, bikes e elípticos para melhorar seu condicionamento.",
+    image: "/pesos.jpeg",
   },
   {
+    bgClass: "bg-gradient-to-br from-neutral-900 to-black border border-yellow-500/30",
+    icon: <Flame size={32} className="text-yellow-500" />,
     title: "HIIT / FUNCIONAL",
-    icon: <Flame size={48} />,
-    desc: "Treinos intensos para emagrecimento e performance.",
+    description: "Treinos intensos para emagrecimento e performance.",
+    image: "/pesos.jpeg",
   },
   {
+    bgClass: "bg-gradient-to-br from-neutral-900 to-black border border-red-500/30",
+    icon: <Users2 size={32} className="text-red-500" />,
     title: "PERSONAL TRAINER",
-    icon: <Users2 size={48} />,
-    desc: "Acompanhamento individualizado para acelerar seus resultados.",
+    description: "Acompanhamento individualizado para acelerar seus resultados.",
+    image: "/pesos.jpeg",
   },
 ];
 
 export default function ServicesSection() {
   return (
-    <section 
-      id="servicos" 
-      className="bg-gray-100 dark:bg-neutral-800 py-20 px-6 text-white"
-    >
-      
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+    <section id="servicos" className="relative bg-gray-100 dark:bg-neutral-950">
 
-        <div>
-          
-          <h2 className="font-heading tracking-wide leading-tight text-5xl lg:text-6x1 font-bold mb-5 text-black dark:text-white">
-            MUITO MAIS <span className="text-yellow-500">QUE UMA 
-            <br />  
-            ACADEMIA!</span>
-          </h2>
-
-          <p className="font-sans text-1xl text-black dark:text-white mb-10">
-            Ambiente e profissionais
-            preparados para ajudar você a alcançar <br /> seus objetivos.
-          </p>
-
-          {/* GRID DOS CARDS */}
-          <div className="grid md:grid-cols-2 sm:grid-cols-2 gap-6 mb-10">
-            {services.map((service, idx) => (
-              <motion.div
-                key={idx}
-                className="bg-white rounded-2xl p-6 text-center shadow-md hover:shadow-xl transition-all duration-100 border border-transparent hover:border-yellow-500"
-                whileHover={{ y: -5 }}
-              >
-                <div className="flex justify-center text-secondary mb-4">{service.icon}</div>
-                <h3 className="font-heading tracking-wide text-xl text-zinc-800 font-semibold mb-3">{service.title}</h3>
-                <p className="font-sans text-zinc-600">{service.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-
-        </div>
-
-        <div className="bg-[url('./public/bg-retrato.jpg')] rounded-3xl bg-cover bg-center h-full flex items-center justify-center p-10">
-          <img
-            src="/bg-retrato.jpg"
-            alt="Pessoa treinando"
-            className="rounded-3xl shadow-2xl object-cover h-full"
-          />
-        </div>
-        
-
+      {/* título normal, rola junto com a página */}
+      <div className="text-center px-6 pt-20 pb-10">
+        <h2 className="font-heading tracking-wide leading-tight text-4xl lg:text-5xl font-bold mb-4 text-black dark:text-white">
+          MUITO MAIS <span className="text-yellow-500">QUE UMA ACADEMIA!</span>
+        </h2>
+        <p className="font-sans text-lg text-black dark:text-white/70 max-w-xl mx-auto">
+          Ambiente e profissionais preparados para ajudar você a alcançar seus objetivos.
+        </p>
       </div>
+
+      <StackingCards totalCards={services.length} className="pb-[20vh]">
+        {services.map(({ bgClass, icon, title, description, image }, index) => (
+          <StackingCardItem key={index} index={index} heightClass="h-[70vh]">
+            <div
+              className={`
+                ${bgClass}
+                flex items-center gap-6
+                w-[80%] max-w-xl mx-auto
+                rounded-3xl p-6
+                h-[300px]
+                shadow-2xl
+              `}
+            >
+              <div className="flex-1">
+                <div className="mb-3">{icon}</div>
+                <h3 className="font-heading tracking-wide text-xl text-white font-bold mb-2">
+                  {title}
+                </h3>
+                <p className="text-white/60 text-sm">{description}</p>
+              </div>
+
+              <div className="w-64 h-full rounded-2xl overflow-hidden shrink-0">
+                <img src={image} alt={title} className="w-full h-full object-cover" />
+              </div>
+            </div>
+          </StackingCardItem>
+        ))}
+      </StackingCards>
 
     </section>
   );

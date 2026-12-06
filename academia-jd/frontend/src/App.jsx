@@ -4,8 +4,8 @@ import Services from "./components/Services";
 import GoogleReviews from "./components/GoogleReviews";
 import Plans from "./components/Plans";
 import Footer from "./components/Footer";
-import SponsorCarousel from "./components/SponsorCarousel";
-import Contact from "./components/Contact";
+import Convenios from "./components/Convenios";
+import Gallery from "./components/Gallery";
 import Map from "./components/Map";
 
 
@@ -17,8 +17,8 @@ export default function App() {
       <Services />
       <GoogleReviews />
       <Plans />
-      <Contact />
-      <SponsorCarousel />
+      <Gallery />
+      <Convenios />
       <Map />
       <Footer />
     </div>
