@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative h-screen overflow-hidden bg-black"
+      className="relative flex min-h-screen items-center overflow-hidden bg-black"
     >
       {/* Background PixelBlast */}
       <div className="absolute inset-0 z-0">
@@ -19,14 +19,14 @@ export default function Hero() {
       </div>
 
       {/* Conteúdo */}
-      <div className="relative z-20 flex h-full items-center px-10">
+      <div className="relative z-20 h-full items-center px-10">
         <motion.div
           className="max-w-2xl border-l-4 border-red-600 pl-8 text-left text-white"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          <h2 className="font-heading tracking-wide leading-tight text-6xl font-extrabold mb-6">
+          <h2 className="font-heading tracking-wide leading-tight text-6xl mb-6">
             TRANSFORME
             <br />
             SEU CORPO
