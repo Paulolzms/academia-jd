@@ -6,7 +6,7 @@ export default function Map() {
   return (
     <section
       id="mapa"
-      className="py-24 px-6 bg-gray-100 dark:bg-neutral-900"
+      className="overflow-x-clip py-24 px-6 bg-gray-100 dark:bg-neutral-900"
     >
       <div className="max-w-7xl mx-auto">
 
@@ -33,7 +33,7 @@ export default function Map() {
         </motion.div>
 
         {/* Conteúdo */}
-        <div className="grid lg:grid-cols-2 gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
           {/* MAPA */}
           <motion.div
@@ -42,6 +42,7 @@ export default function Map() {
             viewport={{ once: true }}
             transition={{ duration: .6 }}
             className="
+              min-w-0
               overflow-hidden
               rounded-3xl
               shadow-2xl
@@ -69,6 +70,7 @@ export default function Map() {
             viewport={{ once: true }}
             transition={{ duration: .6 }}
             className="
+              min-w-0 
               rounded-3xl
               bg-white
               dark:bg-neutral-800
@@ -76,16 +78,17 @@ export default function Map() {
               border
               border-black/10
               dark:border-white/10
-              p-10
+              p-5
+              sm:p-10
             "
           >
-            <div className="space-y-10">
+            <div className="space-y-8 sm:space-y-10">
 
               <InfoList />
 
               {/* botão */}
               <a
-                href="https://maps.google.com/?q=Academia+JD+João+Monlevade"
+                href="https://maps.google.com/?q=Academia+JD+Rio+Piracicaba"
                 target="_blank"
                 rel="noreferrer"
                 className="
