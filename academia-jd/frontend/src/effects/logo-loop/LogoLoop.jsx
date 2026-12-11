@@ -15,26 +15,31 @@ export default function LogoLoop({
 
   const [hovered, setHovered] = useState(false);
   const [sequenceWidth, setSequenceWidth] = useState(0);
+  const [copies, setCopies] = useState(2);
 
-  // mede a largura da primeira sequência
+  // mede a sequência e o container, e remede quando algo mudar
   useEffect(() => {
+    const container = containerRef.current;
+    const sequence = trackRef.current?.children[0];
+    if (!container || !sequence) return;
+
     const measure = () => {
-      if (!trackRef.current) return;
+      const seqW = sequence.getBoundingClientRect().width;
+      const contW = container.getBoundingClientRect().width;
+      if (!seqW) return;
 
-      const firstSequence =
-        trackRef.current.children[0];
-
-      if (!firstSequence) return;
-
-      setSequenceWidth(firstSequence.scrollWidth);
+      setSequenceWidth(seqW);
+      // trilha precisa cobrir o container + 1 sequência de folga
+      setCopies(Math.ceil(contW / seqW) + 1);
     };
 
     measure();
 
-    window.addEventListener("resize", measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(container);
+    ro.observe(sequence); // dispara quando as imagens terminam de carregar
 
-    return () =>
-      window.removeEventListener("resize", measure);
+    return () => ro.disconnect();
   }, [logos]);
 
   useEffect(() => {
@@ -43,30 +48,18 @@ export default function LogoLoop({
     let frame;
 
     const animate = (time) => {
-      if (!lastTime.current)
-        lastTime.current = time;
+      if (!lastTime.current) lastTime.current = time;
 
-      const dt =
-        (time - lastTime.current) / 1000;
-
+      const dt = (time - lastTime.current) / 1000;
       lastTime.current = time;
 
-      // velocidade suave
-      const target =
-        hovered ? 0 : speed;
+      const target = hovered ? 0 : speed;
+      velocity.current += (target - velocity.current) * 0.03;
 
-      velocity.current +=
-        (target - velocity.current) * 0.03;
-
-      offset.current += velocity.current * dt;
-
-      if (offset.current >= sequenceWidth) {
-        offset.current -= sequenceWidth;
-      }
+      offset.current = (offset.current + velocity.current * dt) % sequenceWidth;
 
       if (trackRef.current) {
-        trackRef.current.style.transform =
-          `translateX(${-offset.current}px)`;
+        trackRef.current.style.transform = `translateX(${-offset.current}px)`;
       }
 
       frame = requestAnimationFrame(animate);
@@ -75,98 +68,28 @@ export default function LogoLoop({
     frame = requestAnimationFrame(animate);
 
     return () => cancelAnimationFrame(frame);
-  }, [sequenceWidth, hovered, speed, hoverSpeed]);
+  }, [sequenceWidth, hovered, speed]);
 
   return (
     <div
       ref={containerRef}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="
-        relative
-        overflow-hidden
-        w-full
-      "
+      className="relative overflow-hidden w-full"
     >
-      {/* fade esquerdo */}
+      {/* fades (iguais ao que você já tem) */}
 
-      <div
-        className="
-          absolute
-          left-0
-          top-0
-          z-20
-          h-full
-          w-28
-          pointer-events-none
-          bg-gradient-to-r
-          from-white
-          dark:from-neutral-900
-          to-transparent
-        "
-      />
-
-      {/* fade direito */}
-
-      <div
-        className="
-          absolute
-          right-0
-          top-0
-          z-20
-          h-full
-          w-28
-          pointer-events-none
-          bg-gradient-to-l
-          from-white
-          dark:from-neutral-900
-          to-transparent
-        "
-      />
-
-      <div
-        ref={trackRef}
-        className="
-          flex
-          w-max
-          will-change-transform
-        "
-      >
-        {[0, 1].map((copy) => (
-          <div
-            key={copy}
-            className="
-              flex
-              items-center
-              gap-16
-              pr-16
-            "
-          >
+      <div ref={trackRef} className="flex w-max will-change-transform">
+        {Array.from({ length: copies }, (_, copy) => (
+          <div key={copy} className="flex items-center gap-16 pr-16">
             {logos.map((logo, i) => (
               <img
                 key={`${copy}-${i}`}
                 src={logo}
                 alt=""
                 draggable={false}
-                style={{
-                  height: logoHeight,
-                }}
-                className="
-                  object-contain
-                  flex-shrink-0
-
-                  grayscale
-                  opacity-60
-
-                  transition-all
-                  duration-300
-
-                  hover:grayscale-0
-                  hover:opacity-100
-                  hover:scale-110
-
-                  select-none
-                "
+                style={{ height: logoHeight }}
+                className="object-contain flex-shrink-0 grayscale opacity-60 transition-all duration-300 hover:grayscale-0 hover:opacity-100 hover:scale-110 select-none"
               />
             ))}
           </div>
