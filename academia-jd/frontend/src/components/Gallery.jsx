@@ -1,11 +1,11 @@
 import AccordionGallery from "@/components/ui/AccordionGallery";
 
 const GALLERY_ITEMS = [
-  { image: "/gallery/pesos.jpeg", label: "Estrutura completa" },
-  { image: "/gallery/academia-1.jpg", label: "Área de musculação" },
-  { image: "/gallery/pesos.jpeg", label: "Equipamentos modernos" },
-  { image: "/gallery/academia-1.jpg", label: "Treine com qualidade" },
-  { image: "/gallery/pesos.jpeg", label: "Academia JD" },
+  { image: `${import.meta.env.BASE_URL}gallery/pesos.jpeg`, label: "Estrutura completa" },
+  { image: `${import.meta.env.BASE_URL}gallery/academia-1.jpg`, label: "Área de musculação" },
+  { image: `${import.meta.env.BASE_URL}gallery/pesos.jpeg`, label: "Equipamentos modernos" },
+  { image: `${import.meta.env.BASE_URL}gallery/academia-1.jpg`, label: "Treine com qualidade" },
+  { image: `${import.meta.env.BASE_URL}gallery/pesos.jpeg`, label: "Academia JD" },
 ];
 
 export default function Gallery() {
