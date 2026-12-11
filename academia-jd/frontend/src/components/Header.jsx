@@ -50,7 +50,7 @@ export default function Header() {
       <header className="absolute top-0 left-0 w-full z-50">
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
           <img
-            src="../public/logo-JD.png"
+            src={`${import.meta.env.BASE_URL}logo-JD.PNG`}
             alt="Academia JD"
             className="h-12 w-auto"
           />
