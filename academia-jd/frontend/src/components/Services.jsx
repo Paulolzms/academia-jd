@@ -7,28 +7,28 @@ const services = [
     icon: <Dumbbell size={32} className="text-yellow-500" />,
     title: "MUSCULAÇÃO",
     description: "Equipamentos modernos para ganho de força e hipertrofia.",
-    image: "/pesos.jpeg",
+    image: `${import.meta.env.BASE_URL}pesos.jpeg`,
   },
   {
     bgClass: "bg-gradient-to-br from-neutral-900 to-black border border-red-500/30",
     icon: <HeartPulse size={32} className="text-red-500" />,
     title: "CARDIO",
     description: "Esteiras, bikes e elípticos para melhorar seu condicionamento.",
-    image: "/pesos.jpeg",
+    image: `${import.meta.env.BASE_URL}pesos.jpeg`,
   },
   {
     bgClass: "bg-gradient-to-br from-neutral-900 to-black border border-yellow-500/30",
     icon: <Flame size={32} className="text-yellow-500" />,
     title: "HIIT / FUNCIONAL",
     description: "Treinos intensos para emagrecimento e performance.",
-    image: "/pesos.jpeg",
+    image: `${import.meta.env.BASE_URL}pesos.jpeg`,
   },
   {
     bgClass: "bg-gradient-to-br from-neutral-900 to-black border border-red-500/30",
     icon: <Users2 size={32} className="text-red-500" />,
     title: "PERSONAL TRAINER",
     description: "Acompanhamento individualizado para acelerar seus resultados.",
-    image: "/pesos.jpeg",
+    image: `${import.meta.env.BASE_URL}pesos.jpeg`,
   },
 ];
 
@@ -46,29 +46,29 @@ export default function ServicesSection() {
         </p>
       </div>
 
-      <StackingCards totalCards={services.length} className="pb-[20vh]">
+      <StackingCards totalCards={services.length} className="flex flex-col gap-8 pb-[20vh]">
         {services.map(({ bgClass, icon, title, description, image }, index) => (
           <StackingCardItem key={index} index={index} heightClass="h-[70vh]">
             <div
               className={`
                 ${bgClass}
-                flex items-center gap-6
-                w-[80%] max-w-xl mx-auto
-                rounded-3xl p-6
-                h-[300px]
+                grid grid-cols-1 content-start gap-4
+                sm:grid-cols-[1fr_16rem] sm:items-center sm:gap-6
+                w-[90%] sm:w-[80%] max-w-xl mx-auto
+                rounded-3xl p-5 sm:p-6
+                h-[380px] sm:h-[300px]
+                overflow-hidden
                 shadow-2xl
               `}
             >
-              <div className="flex-1">
+              <div className="min-w-0">
                 <div className="mb-3">{icon}</div>
-                <h3 className="font-heading tracking-wide text-xl text-white font-bold mb-2">
-                  {title}
-                </h3>
+                <h3 className="font-heading tracking-wide text-xl text-white mb-2">{title}</h3>
                 <p className="text-white/60 text-sm">{description}</p>
               </div>
 
-              <div className="w-64 h-full rounded-2xl overflow-hidden shrink-0">
-                <img src={image} alt={title} className="w-full h-full object-cover" />
+              <div className="h-36 w-full overflow-hidden rounded-2xl sm:h-52">
+                <img src={image} alt={title} className="h-full w-full object-cover" />
               </div>
             </div>
           </StackingCardItem>
